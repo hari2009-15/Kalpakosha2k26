@@ -1,0 +1,200 @@
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Copy, Check, MessageSquare } from 'lucide-react';
+
+const SUPPORT_EMAIL = 'kalpakosha.2k26@gmail.com';
+
+const contacts = [
+  { name: 'Cultural Secretary', role: 'General Queries', phone: '' },
+  { name: 'Event Coordinator', role: 'Event Registration', phone: '' },
+  { name: 'Tech Support', role: 'Website Issues', phone: '' },
+];
+
+export default function HelpDesk() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        }),
+      { threshold: 0.15 }
+    );
+    sectionRef.current
+      ?.querySelectorAll('.reveal')
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(SUPPORT_EMAIL).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  return (
+    <section id="helpdesk" ref={sectionRef} className="relative py-28 px-4">
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 60% at 70% 50%, rgba(243,53,56,0.05) 0%, transparent 70%)',
+        }}
+      />
+      <div className="max-w-5xl mx-auto">
+        {/* Label */}
+        <div className="reveal flex items-center gap-3 mb-6 justify-center">
+          <div className="shimmer-line w-16" />
+          <span
+            className="font-orbitron text-xs tracking-[0.4em]"
+            style={{ color: '#f33538' }}
+          >
+            HELP DESK
+          </span>
+          <div className="shimmer-line w-16" />
+        </div>
+
+        <h2
+          className="reveal font-orbitron font-black text-center mb-4"
+          style={{
+            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+            color: '#f6c411',
+            textShadow: '0 0 40px rgba(246,196,17,0.3)',
+          }}
+        >
+          NEED ASSISTANCE?
+        </h2>
+
+        <p
+          className="reveal text-center mb-12 text-sm"
+          style={{ color: 'rgba(211,216,220,0.55)' }}
+        >
+          Lost between universes? Our crew is here to guide you.
+        </p>
+
+        {/* Email card */}
+        <div
+          className="reveal glass-card p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 mb-8"
+          style={{ border: '1px solid rgba(243,53,56,0.2)' }}
+        >
+          <div className="flex items-center gap-4">
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{
+                background: 'rgba(243,53,56,0.1)',
+                border: '1px solid rgba(243,53,56,0.3)',
+                color: '#f33538',
+              }}
+            >
+              <Mail size={24} />
+            </div>
+
+            <div>
+              <p
+                className="font-orbitron text-xs tracking-widest mb-1"
+                style={{ color: 'rgba(211,216,220,0.5)' }}
+              >
+                SUPPORT EMAIL
+              </p>
+
+              <p
+                className="font-orbitron font-bold text-sm sm:text-base"
+                style={{ color: '#f6c411' }}
+              >
+                {SUPPORT_EMAIL}
+              </p>
+
+              {/* 🔥 NEW LINE */}
+              <p
+                className="text-xs mt-1"
+                style={{ color: 'rgba(211,216,220,0.5)' }}
+              >
+                Your queries will be seen by: {contacts.map(c => c.role).join(', ')}.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <button
+              onClick={handleCopy}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold font-orbitron tracking-wider transition-all duration-300 hover:scale-105"
+              style={{
+                background: 'rgba(211,216,220,0.08)',
+                border: '1px solid rgba(211,216,220,0.2)',
+                color: copied ? '#4ade80' : '#d3d8dc',
+              }}
+            >
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? 'COPIED!' : 'COPY'}
+            </button>
+
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold font-orbitron tracking-wider transition-all duration-300 hover:scale-105"
+              style={{
+                background: 'rgba(243,53,56,0.12)',
+                border: '1px solid rgba(243,53,56,0.4)',
+                color: '#f33538',
+                boxShadow: '0 0 15px rgba(243,53,56,0.15)',
+              }}
+            >
+              <MessageSquare size={14} />
+              SEND EMAIL
+            </a>
+          </div>
+        </div>
+
+        {/* Contact cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {contacts.map((c, i) => (
+            <div
+              key={i}
+              className="reveal glass-card p-6 rounded-xl flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1"
+              style={{
+                border: '1px solid rgba(246,196,17,0.12)',
+                transitionDelay: `${i * 0.08}s`,
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow =
+                  '0 0 20px rgba(246,196,17,0.15)';
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  'rgba(246,196,17,0.3)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  'rgba(246,196,17,0.12)';
+              }}
+            >
+              <p
+                className="font-orbitron text-xs tracking-wider"
+                style={{ color: '#f6c411' }}
+              >
+                {c.role.toUpperCase()}
+              </p>
+
+              <p
+                className="font-semibold text-sm"
+                style={{ color: '#d3d8dc' }}
+              >
+                {c.name}
+              </p>
+
+              {c.phone && (
+                <a
+                  href={`tel:${c.phone.replace(/\s/g, '')}`}
+                  className="text-xs transition-colors"
+                  style={{ color: 'rgba(211,216,220,0.5)' }}
+                >
+                  {c.phone}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
